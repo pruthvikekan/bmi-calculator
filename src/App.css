@@ -1,38 +1,153 @@
+/* App.css - paste this into your file */
+
+/* Base resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+}
+
+:root{
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --accent: #4f46e5; /* indigo-600 */
+  --accent-2: #6366f1; /* indigo-500 */
+  --muted: #6b7280;
+  --danger: #ef4444;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Page background */
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background: linear-gradient(180deg, var(--bg), #eef2ff 100%);
+  padding: 32px;
 }
 
-.App-link {
-  color: #61dafb;
+/* Card container */
+.Container {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(99,102,241,0.06);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Title */
+.Container h3 {
+  font-size: 1.25rem;
+  margin-bottom: 18px;
+  color: #0f172a;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
+/* Form layout */
+form > div {
+  margin-bottom: 14px;
+}
+
+/* Labels */
+label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+/* Inputs */
+input[type="number"],
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #fff;
+  outline: none;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+
+input:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 6px 20px rgba(99,102,241,0.08);
+}
+
+/* Buttons row */
+form > div:nth-last-child(3) {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(99,102,241,0.18);
+  transition: transform .08s ease, opacity .12s ease;
+}
+
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Outline button */
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(99,102,241,0.14);
+  box-shadow: none;
+}
+
+/* Centered results */
+.center {
+  margin-top: 18px;
+  text-align: center;
+  padding: 14px 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(99,102,241,0.03), rgba(99,102,241,0.01));
+  border: 1px solid rgba(99,102,241,0.03);
+}
+
+.center h2 {
+  font-size: 1.15rem;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+/* secondary message style */
+.center h2 + h2 {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Small screens */
+@media (max-width: 520px) {
+  .Container {
+    padding: 20px;
+    border-radius: 10px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .btn {
+    flex: 1;
+    font-size: 0.95rem;
   }
 }
